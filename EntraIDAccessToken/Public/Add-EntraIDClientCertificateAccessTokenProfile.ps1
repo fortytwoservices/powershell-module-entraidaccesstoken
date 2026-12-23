@@ -66,8 +66,6 @@ function Add-EntraIDClientCertificateAccessTokenProfile {
             throw "Cannot specify both Resource and Scope"
         }
 
-        $Certificate = $null;
-
         if ($PSCmdlet.ParameterSetName -like "x509certificate2-*") {
             
         }

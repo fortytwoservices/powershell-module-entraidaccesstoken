@@ -156,3 +156,15 @@ Describe "Add-EntraIDClientCertificateAccessTokenProfile.4" {
         ($AT | ConvertFrom-EntraIDAccessToken).Payload.ver | Should -Be "2.0" # Apparently always 2.0 when using certificated based?
     }
 }
+
+Describe "Add-EntraIDClientCertificateAccessTokenProfile.5" {
+    BeforeAll {
+        $Name = (New-Guid).ToString()
+        $Certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new((Resolve-Path $ENV:PESTERSECRET1PATH).Path, $ENV:PESTERSECRET2)
+        Add-EntraIDClientCertificateAccessTokenProfile -Name $Name -ClientId $ENV:EIDATPESTERCLIENTID -TenantId $ENV:EIDATPESTERTENANTID -Certificate $Certificate
+    }
+
+    It "Returns an access token when given an X509Certificate2 object" {
+        Get-EntraIDAccessToken -Profile $Name | Should -BeLike "ey*.ey*.*"
+    }
+}
